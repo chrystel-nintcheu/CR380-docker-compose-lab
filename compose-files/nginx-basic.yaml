@@ -1,0 +1,20 @@
+# =============================================================================
+# CR380 — Lab 02 — Premier fichier Compose / First Compose File
+# =============================================================================
+#
+# FR: Un seul service nginx sur le port 8080.
+# EN: A single nginx service on port 8080.
+#
+# Usage:
+#   docker compose -f compose-files/nginx-basic.yaml up -d
+#   docker compose -f compose-files/nginx-basic.yaml down
+# =============================================================================
+
+name: nginx-basic
+
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - "8080:80"
+    container_name: cr380-nginx-basic

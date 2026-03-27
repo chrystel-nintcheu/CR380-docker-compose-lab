@@ -1,0 +1,41 @@
+# =============================================================================
+# CR380 — Lab 07 — Healthchecks et depends_on / Healthchecks & depends_on
+# =============================================================================
+#
+# FR: Démontrer les healthchecks et le démarrage ordonné avec depends_on.
+#     Le backend doit être "healthy" avant que le frontend ne démarre.
+# EN: Demonstrate healthchecks and ordered startup with depends_on.
+#     The backend must be "healthy" before the frontend starts.
+#
+# Usage:
+#   docker compose -f compose-files/app-healthcheck.yaml up -d
+#   docker compose -f compose-files/app-healthcheck.yaml ps
+#   docker compose -f compose-files/app-healthcheck.yaml down
+# =============================================================================
+
+name: app-healthcheck
+
+services:
+  backend:
+    build:
+      context: ../dockerfiles
+      dockerfile: dockerfile-healthcheck
+    image: cr380-healthcheck:latest
+    container_name: cr380-backend
+    ports:
+      - "8088:80"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 10s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+  frontend:
+    image: nginx:latest
+    container_name: cr380-frontend
+    ports:
+      - "8089:80"
+    depends_on:
+      backend:
+        condition: service_healthy

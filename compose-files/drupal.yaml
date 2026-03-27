@@ -1,0 +1,57 @@
+# =============================================================================
+# CR380 — Lab 05 — Mise en réseau / Networking
+# =============================================================================
+#
+# FR: Stack Drupal + MariaDB + Adminer sur un réseau bridge personnalisé.
+#     Source: Polytechnique Montreal GitBook — Mise en réseau
+# EN: Drupal + MariaDB + Adminer stack on a custom bridge network.
+#     Source: Polytechnique Montreal GitBook — Networking
+#
+# Usage:
+#   docker compose -f compose-files/drupal.yaml up -d
+#   docker compose -f compose-files/drupal.yaml down -v
+# =============================================================================
+
+name: drupal
+
+volumes:
+  mariadb_data:
+    driver: local
+  drupal_data:
+    driver: local
+
+networks:
+  drupalnet:
+    driver: bridge
+
+services:
+  drupal:
+    image: drupal:latest
+    container_name: cr380-drupal
+    ports:
+      - "8085:80"
+    volumes:
+      - drupal_data:/var/www/html
+    networks:
+      - drupalnet
+
+  mariadb:
+    image: mariadb:latest
+    container_name: cr380-mariadb
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: cr380secret
+      MYSQL_DATABASE: drupal
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - drupalnet
+
+  adminer:
+    image: adminer:latest
+    container_name: cr380-adminer
+    ports:
+      - "8086:8080"
+    networks:
+      - drupalnet

@@ -1,0 +1,25 @@
+# =============================================================================
+# CR380 — dockerfile-app.dogrecognition
+# =============================================================================
+# Multi-stage build: clone app code in a builder stage, copy to nginx.
+# Source: Polytechnique Montreal GitBook
+# =============================================================================
+
+FROM debian:latest AS tmpBuilder
+
+ENV CODE_SRC=https://github.com/chrystel-nintcheu/dog-breed-recognition.git
+
+RUN apt-get update && apt-get -y install git
+WORKDIR /src
+RUN git clone ${CODE_SRC} .
+
+FROM nginx:latest
+RUN apt-get update \
+    && apt-get -y install --no-install-recommends \
+       tree \
+       vim \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /usr/share/nginx/html
+COPY --from=tmpBuilder /src /usr/share/nginx/html
+EXPOSE 80

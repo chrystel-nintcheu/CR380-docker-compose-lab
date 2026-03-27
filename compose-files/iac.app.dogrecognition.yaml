@@ -1,0 +1,31 @@
+# =============================================================================
+# CR380 — Lab 03 — Dog Recognition App (Build with Compose)
+# =============================================================================
+#
+# FR: Build multi-étapes avec Docker Compose.
+#     Clone le code dans un builder stage, copie vers nginx.
+# EN: Multi-stage build with Docker Compose.
+#     Clones code in a builder stage, copies to nginx.
+#
+# Usage:
+#   docker compose -f compose-files/iac.app.dogrecognition.yaml build
+#   docker compose -f compose-files/iac.app.dogrecognition.yaml up -d
+#   docker compose -f compose-files/iac.app.dogrecognition.yaml down -v
+# =============================================================================
+
+name: dogrecognition
+
+services:
+  mlapp:
+    build:
+      context: ../dockerfiles
+      dockerfile: dockerfile-app.dogrecognition
+    image: dogrecognition:alpha
+    ports:
+      - "8090:80"
+    volumes:
+      - logs:/var/log/nginx
+    container_name: cr380-dogrecognition
+
+volumes:
+  logs: {}

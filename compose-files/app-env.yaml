@@ -1,0 +1,28 @@
+# =============================================================================
+# CR380 — Lab 06 — Variables d'environnement / Environment Variables
+# =============================================================================
+#
+# FR: Démontrer l'injection de variables d'environnement via
+#     env_file et environment dans Docker Compose.
+# EN: Demonstrate environment variable injection via
+#     env_file and environment in Docker Compose.
+#
+# Usage:
+#   docker compose -f compose-files/app-env.yaml up -d
+#   docker compose -f compose-files/app-env.yaml config
+#   docker compose -f compose-files/app-env.yaml down
+# =============================================================================
+
+name: app-env
+
+services:
+  app:
+    image: nginx:latest
+    container_name: cr380-app-env
+    ports:
+      - "8087:80"
+    env_file:
+      - ../env-files/app.env
+    environment:
+      - APP_VERSION=1.0.0
+      - NGINX_ENTRYPOINT_QUIET_LOGS=1

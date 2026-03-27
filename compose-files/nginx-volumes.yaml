@@ -1,0 +1,28 @@
+# =============================================================================
+# CR380 — Lab 04 — Volumes avec Compose / Volumes with Compose
+# =============================================================================
+#
+# FR: Démontrer la persistance des données avec un volume nommé.
+#     Un service nginx avec un volume nommé pour le contenu web.
+# EN: Demonstrate data persistence with a named volume.
+#     An nginx service with a named volume for web content.
+#
+# Usage:
+#   docker compose -f compose-files/nginx-volumes.yaml up -d
+#   docker compose -f compose-files/nginx-volumes.yaml down
+#   docker compose -f compose-files/nginx-volumes.yaml down -v  # remove volumes
+# =============================================================================
+
+name: nginx-volumes
+
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - "8081:80"
+    volumes:
+      - webdata:/usr/share/nginx/html
+    container_name: cr380-nginx-volumes
+
+volumes:
+  webdata: {}
