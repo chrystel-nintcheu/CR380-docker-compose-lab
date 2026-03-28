@@ -143,6 +143,10 @@ CR380-docker-compose-lab/
 └── logs/                               # Journaux (git-ignored)
 ```
 
+## Référence du cours / Course Reference
+
+📖 [CR380 — Introduction aux conteneurs (GitBook)](https://polytechnique-montreal.gitbook.io/cr380/)
+
 ## Licence / License
 
 GPL-3.0 — Voir [LICENSE](LICENSE)
