@@ -89,6 +89,12 @@ sudo bash run-labs.sh --verbose          # Sortie détaillée
 bash cloud-init/provision-multipass.sh
 ```
 
+### Avec Multipass sur Windows / Multipass on Windows
+```bat
+cloud-init\provision-multipass.bat
+cloud-init\provision-multipass.bat my-custom-vm
+```
+
 ### Cloud-init direct
 Utilisez `cloud-init/user-data-fresh.yaml` comme user-data pour votre VM cloud ou locale.
 
@@ -138,7 +144,8 @@ CR380-docker-compose-lab/
 │       └── lab-99-teardown.md
 ├── cloud-init/
 │   ├── user-data-fresh.yaml
-│   └── provision-multipass.sh
+│   ├── provision-multipass.sh
+│   └── provision-multipass.bat          # Windows
 ├── results/                            # Rapports JSON (git-ignored)
 └── logs/                               # Journaux (git-ignored)
 ```
